@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard — StudyHub</title>
+    <meta name="description"
+        content="See who's at the top of StudyHub's quiz leaderboard. Compete and climb the rankings!" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">📚</div>
+            Study<span>Hub</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="notes.html">Notes</a>
+        </div>
+        <div class="nav-actions">
+            <button id="darkToggle" class="btn-dark-toggle" aria-label="Toggle theme">☀️</button>
+            <a href="quiz.html" class="btn-primary">Take Quiz</a>
+            <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <nav id="mobileNav" class="mobile-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="lectures.html">🎬 Lectures</a>
+        <a href="quiz.html">📝 Quiz</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="notes.html">📒 Notes</a>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <div class="section-tag">🏆 Rankings</div>
+            <h1 class="page-hero-title">Quiz <span style="color:var(--primary-light)">Leaderboard</span></h1>
+            <p class="page-hero-desc">Scores are saved from your quiz sessions. Compete and climb the rankings!</p>
+        </div>
+
+        <!-- LEADERBOARD SECTION -->
+        <section class="section" style="padding-top:3rem;">
+            <div class="container" style="max-width:860px;">
+
+                <!-- Top 3 Podium (visible only if data) -->
+                <div id="podiumSection" style="display:none;margin-bottom:3rem;">
+                    <div style="display:flex;align-items:flex-end;justify-content:center;gap:1.5rem;flex-wrap:wrap;"
+                        id="podium">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Table Header Controls -->
+                <div
+                    style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+                    <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-light);">All Rankings</h2>
+                    <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+                        <a href="quiz.html" class="btn btn-glow" style="font-size:.85rem;padding:.5rem 1.1rem;">📝 Take
+                            Quiz</a>
+                        <button id="clearLeaderboard" class="btn btn-danger"
+                            style="font-size:.85rem;padding:.5rem 1.1rem;">🗑 Clear All</button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="leaderboard-table-wrap">
+                    <table class="leaderboard-table" role="table" aria-label="Leaderboard scores">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <tr>
+                                <td colspan="5" class="no-data-msg">
+                                    No scores yet. <a href="quiz.html" style="color:var(--primary-light)">Take the
+                                        quiz</a> to appear here!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center mt-3">
+                    <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:1rem;">
+                        ⭐ Scores are stored locally in your browser using localStorage.
+                    </p>
+                    <a href="quiz.html" class="btn btn-glow">Start a Quiz →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">How It Works</div>
+                    <h2 class="section-title">Climb the <span>Rankings</span></h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2.2rem;margin-bottom:.5rem;">1️⃣</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Take the Quiz</div>
+                        <div style="font-size:.84rem;color:var(--text-muted);">Answer 10 multiple-choice questions with
+                            a 20-second timer each.</div>
+                    </div>
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2.2rem;margin-bottom:.5rem;">2️⃣</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Save Your Score</div>
+                        <div style="font-size:.84rem;color:var(--text-muted);">Enter your name in the result popup and
+                            click Save Score.</div>
+                    </div>
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2.2rem;margin-bottom:.5rem;">3️⃣</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Check Rankings</div>
+                        <div style="font-size:.84rem;color:var(--text-muted);">Your score appears here, sorted by
+                            percentage descending.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Study<span>Hub</span> 📚</div>
+                    <p>A modern learning platform for the next generation of developers and creators.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="quiz.html">Take Quiz</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col"></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 StudyHub. All rights reserved.</span>
+                <span>Built with ❤️ for learners</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Enhanced podium rendering
+        document.addEventListener('DOMContentLoaded', () => {
+            const entries = (JSON.parse(localStorage.getItem('studyhub_scores') || '[]'))
+                .sort((a, b) => b.pct - a.pct);
+            if (entries.length >= 1) {
+                const podiumSection = document.getElementById('podiumSection');
+                const podium = document.getElementById('podium');
+                if (podiumSection && podium) {
+                    podiumSection.style.display = 'block';
+                    const top3 = entries.slice(0, 3);
+                    const order = top3.length >= 3 ? [1, 0, 2] : top3.length === 2 ? [1, 0] : [0];
+                    const medals = ['🥇', '🥈', '🥉'];
+                    const colors = [
+                        'linear-gradient(135deg,#fdcb6e,#e17055)',
+                        'linear-gradient(135deg,#b2bec3,#636e72)',
+                        'linear-gradient(135deg,#cd835b,#a0522d)'
+                    ];
+                    const heights = ['120px', '90px', '70px'];
+                    order.forEach(idx => {
+                        if (!top3[idx]) return;
+                        const entry = top3[idx];
+                        const item = document.createElement('div');
+                        item.style.cssText = `text-align:center;flex:0 0 160px;`;
+                        const initials = entry.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                        item.innerHTML = `
+              <div style="width:56px;height:56px;border-radius:50%;background:${colors[idx]};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:white;margin:0 auto .5rem;border:3px solid rgba(255,255,255,0.2);">${initials}</div>
+              <div style="font-weight:700;font-size:.88rem;color:var(--text-light);margin-bottom:.25rem;">${entry.name.length > 12 ? entry.name.slice(0, 12) + '…' : entry.name}</div>
+              <div style="font-size:.82rem;color:var(--primary-light);font-weight:700;margin-bottom:.5rem;">${entry.pct}%</div>
+              <div style="height:${heights[idx]};background:${colors[idx]};border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">${medals[idx]}</div>`;
+                        podium.appendChild(item);
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

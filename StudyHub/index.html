@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Modern Learning Platform</title>
+  <meta name="description" content="StudyHub is a modern learning management system offering courses, lectures, quizzes, and more to help you grow your skills." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="StudyHub Home">
+      <div class="logo-icon">📚</div>
+      Study<span>Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="lectures.html">Lectures</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="notes.html">Notes</a>
+    </div>
+    <div class="nav-actions">
+      <button id="darkToggle" class="btn-dark-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">☀️</button>
+      <a href="quiz.html" class="btn-primary">Start Quiz</a>
+      <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">🏠 Home</a>
+    <a href="lectures.html">🎬 Lectures</a>
+    <a href="quiz.html">📝 Quiz</a>
+    <a href="leaderboard.html">🏆 Leaderboard</a>
+    <a href="notes.html">📒 Notes</a>
+  </nav>
+
+  <!-- PAGE WRAPPER -->
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-tag">🚀 &nbsp;New Platform — Now Live</div>
+        <h1 class="hero-title">
+          Learn Smarter,<br>
+          Grow <span class="gradient-text">Faster</span>
+        </h1>
+        <p class="hero-desc">
+          Access world-class courses, watch expert lectures, test your knowledge with quizzes, and track your progress — all in one place.
+        </p>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="courseSearch" placeholder="Search courses, topics, skills…" aria-label="Search courses" />
+        </div>
+        <div class="hero-actions" style="margin-top:1.5rem;">
+          <a href="lectures.html" class="btn btn-glow">Browse Lectures</a>
+          <a href="quiz.html" class="btn btn-outline">Take a Quiz</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-count="120" data-suffix="+">0+</div>
+            <div class="stat-label">Courses</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="45000" data-suffix="+">0+</div>
+            <div class="stat-label">Students</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="98" data-suffix="%">0%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="320" data-suffix="+">0+</div>
+            <div class="stat-label">Expert Instructors</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Explore</div>
+          <h2 class="section-title">Browse by <span>Category</span></h2>
+          <p class="section-desc">Find your perfect learning path from dozens of curated categories.</p>
+        </div>
+        <div class="grid-4" style="margin-bottom:0;">
+          <div class="card" style="padding:1.5rem;text-align:center;cursor:pointer;" data-animate onclick="document.getElementById('courseSearch').value='web';document.getElementById('courseSearch').dispatchEvent(new Event('input'))">
+            <div style="font-size:2.2rem;margin-bottom:.5rem;">🌐</div>
+            <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">Web Dev</div>
+            <div style="font-size:.8rem;color:var(--text-muted);">24 courses</div>
+          </div>
+          <div class="card" style="padding:1.5rem;text-align:center;cursor:pointer;" data-animate onclick="document.getElementById('courseSearch').value='data';document.getElementById('courseSearch').dispatchEvent(new Event('input'))">
+            <div style="font-size:2.2rem;margin-bottom:.5rem;">📊</div>
+            <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">Data Science</div>
+            <div style="font-size:.8rem;color:var(--text-muted);">18 courses</div>
+          </div>
+          <div class="card" style="padding:1.5rem;text-align:center;cursor:pointer;" data-animate onclick="document.getElementById('courseSearch').value='design';document.getElementById('courseSearch').dispatchEvent(new Event('input'))">
+            <div style="font-size:2.2rem;margin-bottom:.5rem;">🎨</div>
+            <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">UI/UX Design</div>
+            <div style="font-size:.8rem;color:var(--text-muted);">15 courses</div>
+          </div>
+          <div class="card" style="padding:1.5rem;text-align:center;cursor:pointer;" data-animate onclick="document.getElementById('courseSearch').value='python';document.getElementById('courseSearch').dispatchEvent(new Event('input'))">
+            <div style="font-size:2.2rem;margin-bottom:.5rem;">🐍</div>
+            <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">Python</div>
+            <div style="font-size:.8rem;color:var(--text-muted);">22 courses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="courses" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Featured</div>
+          <h2 class="section-title">Popular <span>Courses</span></h2>
+          <p class="section-desc">Hand-picked courses loved by thousands of learners worldwide.</p>
+        </div>
+        <div class="grid-3" id="coursesGrid">
+
+          <!-- Course 1 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="web javascript html css frontend">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#6c63ff,#a29bfe);">🌐</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-primary">Web Dev</span>
+                  <span class="badge badge-gold">Bestseller</span>
+                </div>
+                <div class="course-title">Complete Web Development Bootcamp 2024</div>
+                <div class="course-desc">Master HTML, CSS, JavaScript, React, Node.js and more in this all-in-one course.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 42h &nbsp;|&nbsp; 📚 180 lessons</div>
+                  <div class="course-rating">⭐ 4.9</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="data science python machine learning ai">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#00cec9,#55efc4);">📊</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-secondary">Data Science</span>
+                </div>
+                <div class="course-title">Python for Data Science & Machine Learning</div>
+                <div class="course-desc">Learn Python, Pandas, NumPy, Scikit-learn, and build real ML models from scratch.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 38h &nbsp;|&nbsp; 📚 156 lessons</div>
+                  <div class="course-rating">⭐ 4.8</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 3 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="design ui ux figma prototype">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#fd79a8,#e17055);">🎨</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-accent">UI/UX</span>
+                  <span class="badge badge-gold">New</span>
+                </div>
+                <div class="course-title">UI/UX Design Mastery with Figma</div>
+                <div class="course-desc">Design stunning interfaces, create prototypes, and master design thinking principles.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 28h &nbsp;|&nbsp; 📚 98 lessons</div>
+                  <div class="course-rating">⭐ 4.7</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 4 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="javascript react frontend web">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#fdcb6e,#e17055);">⚛️</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-primary">JavaScript</span>
+                </div>
+                <div class="course-title">React.js — The Complete Developer Guide</div>
+                <div class="course-desc">Build dynamic, high-performance web applications with React, hooks, and Redux.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 35h &nbsp;|&nbsp; 📚 142 lessons</div>
+                  <div class="course-rating">⭐ 4.9</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 5 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="python backend api">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);">🐍</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-secondary">Python</span>
+                  <span class="badge badge-gold">Bestseller</span>
+                </div>
+                <div class="course-title">Python Programming — Zero to Hero</div>
+                <div class="course-desc">From variables to OOP, file handling, APIs and beyond — everything Python.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 30h &nbsp;|&nbsp; 📚 120 lessons</div>
+                  <div class="course-rating">⭐ 4.8</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 6 -->
+          <div class="course-wrap">
+            <div class="card course-card" data-tags="database sql backend data">
+              <div class="course-thumb" style="background:linear-gradient(135deg,#00b894,#55efc4);">🗄️</div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="badge badge-secondary">Database</span>
+                </div>
+                <div class="course-title">SQL & Database Design Fundamentals</div>
+                <div class="course-desc">Master relational databases, write complex queries, and design scalable schemas.</div>
+                <div class="course-footer">
+                  <div class="course-info">⏱ 22h &nbsp;|&nbsp; 📚 88 lessons</div>
+                  <div class="course-rating">⭐ 4.6</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+          <a href="lectures.html" class="btn btn-outline">View All Courses →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY STUDYHUB -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Why Us</div>
+          <h2 class="section-title">Everything You Need to <span>Succeed</span></h2>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="padding:2rem;text-align:center;" data-animate>
+            <div style="font-size:2.5rem;margin-bottom:1rem;">🎯</div>
+            <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.5rem;">Structured Learning</h3>
+            <p style="font-size:.88rem;color:var(--text-muted);">Follow curated learning paths designed by industry experts to fast-track your growth.</p>
+          </div>
+          <div class="card" style="padding:2rem;text-align:center;" data-animate>
+            <div style="font-size:2.5rem;margin-bottom:1rem;">⚡</div>
+            <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.5rem;">Interactive Quizzes</h3>
+            <p style="font-size:.88rem;color:var(--text-muted);">Reinforce what you learn with timed, scored quizzes and compete on the leaderboard.</p>
+          </div>
+          <div class="card" style="padding:2rem;text-align:center;" data-animate>
+            <div style="font-size:2.5rem;margin-bottom:1rem;">📒</div>
+            <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.5rem;">Smart Notes</h3>
+            <p style="font-size:.88rem;color:var(--text-muted);">Never lose a thought. Save notes directly from any lecture with our built-in notes system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Study<span>Hub</span> 📚</div>
+          <p>A modern learning platform for the next generation of developers, designers, and creators.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="lectures.html">Lectures</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="notes.html">Notes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="lectures.html">Web Development</a></li>
+            <li><a href="lectures.html">Data Science</a></li>
+            <li><a href="lectures.html">UI/UX Design</a></li>
+            <li><a href="lectures.html">Python</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="quiz.html">Practice Quizzes</a></li>
+            <li><a href="notes.html">Study Notes</a></li>
+            <li><a href="leaderboard.html">Rankings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 StudyHub. All rights reserved.</span>
+        <span>Built with ❤️ for learners everywhere</span>
+      </div>
+    </footer>
+
+  </div><!-- end page-wrapper -->
+  <script src="js/script.js"></script>
+</body>
+</html>

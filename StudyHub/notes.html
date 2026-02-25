@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes — StudyHub</title>
+    <meta name="description"
+        content="Take, save, and manage your study notes on StudyHub. Attach files and never lose an idea." />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">📚</div>
+            Study<span>Hub</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="notes.html">Notes</a>
+        </div>
+        <div class="nav-actions">
+            <button id="darkToggle" class="btn-dark-toggle" aria-label="Toggle theme">☀️</button>
+            <a href="quiz.html" class="btn-primary">Take Quiz</a>
+            <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <nav id="mobileNav" class="mobile-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="lectures.html">🎬 Lectures</a>
+        <a href="quiz.html">📝 Quiz</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="notes.html">📒 Notes</a>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <div class="section-tag">📒 Study Companion</div>
+            <h1 class="page-hero-title">Smart <span style="color:var(--primary-light)">Notes</span></h1>
+            <p class="page-hero-desc">Save your ideas, key concepts, and lecture summaries — all stored locally in your
+                browser.</p>
+        </div>
+
+        <!-- NOTES SECTION -->
+        <section class="section" style="padding-top:3rem;">
+            <div class="container">
+                <div class="notes-layout">
+
+                    <!-- Note Input Form -->
+                    <div>
+                        <div class="card note-input-card">
+                            <h2 style="font-size:1rem;font-weight:700;color:var(--text-light);margin-bottom:1.25rem;">✏️
+                                New Note</h2>
+                            <form id="noteForm" novalidate>
+
+                                <div class="form-group">
+                                    <label for="noteTitle">Note Title *</label>
+                                    <input type="text" id="noteTitle" class="form-input"
+                                        placeholder="e.g. CSS Flexbox Summary" maxlength="80" autocomplete="off"
+                                        required />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="noteSubject">Subject / Topic</label>
+                                    <input type="text" id="noteSubject" class="form-input"
+                                        placeholder="e.g. Web Development" maxlength="60" autocomplete="off" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="noteBody">Note Content *</label>
+                                    <textarea id="noteBody" class="form-input form-textarea"
+                                        placeholder="Write your notes here…" rows="5" required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Attach File (optional)</label>
+                                    <div class="file-upload-area" id="fileUploadArea"
+                                        onclick="document.getElementById('noteFile').click()">
+                                        <div class="file-icon">📂</div>
+                                        <div id="fileLabel">Click to upload or drag &amp; drop</div>
+                                        <div style="font-size:.75rem;margin-top:.35rem;color:var(--text-muted);">PNG,
+                                            JPG, PDF, DOC (visual only)</div>
+                                    </div>
+                                    <input type="file" id="noteFile" style="display:none;"
+                                        accept="image/*,.pdf,.doc,.docx,.txt" />
+                                </div>
+
+                                <button type="submit" class="btn btn-glow w-full" id="saveNoteBtn">
+                                    💾 Save Note
+                                </button>
+
+                            </form>
+                        </div>
+
+                        <!-- Stats Card -->
+                        <div class="card" style="padding:1.25rem;margin-top:1rem;">
+                            <div
+                                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;">
+                                <div>
+                                    <div
+                                        style="font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem;">
+                                        Saved Notes</div>
+                                    <div style="font-size:1.8rem;font-weight:800;color:var(--primary-light);"
+                                        id="noteCount">0</div>
+                                </div>
+                                <button id="clearNotesBtn" class="btn btn-danger"
+                                    style="font-size:.82rem;padding:.45rem .9rem;" onclick="clearAllNotes()">
+                                    🗑 Clear All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes List -->
+                    <div>
+                        <div
+                            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;">
+                            <h2 style="font-size:1rem;font-weight:700;color:var(--text-light);">📋 Saved Notes</h2>
+                            <div style="position:relative;">
+                                <span
+                                    style="position:absolute;left:.8rem;top:50%;transform:translateY(-50%);font-size:.85rem;color:var(--text-muted);">🔍</span>
+                                <input type="search" id="notesSearch" class="form-input" placeholder="Search notes…"
+                                    style="padding-left:2.2rem;width:200px;" />
+                            </div>
+                        </div>
+                        <div id="notesList">
+                            <div class="empty-state">
+                                <div class="empty-icon">📒</div>
+                                <p>No notes yet. Start taking notes!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TIPS -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">Pro Tips</div>
+                    <h2 class="section-title">Study <span>Smarter</span></h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card" style="padding:1.5rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">✍️</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Active Recall</h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);">Write notes in your own words. Summarizing
+                            content boosts memory retention by up to 50%.</p>
+                    </div>
+                    <div class="card" style="padding:1.5rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">📎</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Attach Resources</h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);">Link reference files to your notes to keep
+                            all related materials organized in one place.</p>
+                    </div>
+                    <div class="card" style="padding:1.5rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">🔄</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Spaced Repetition</h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);">Review your saved notes regularly. Spaced
+                            repetition is the most effective study technique.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Study<span>Hub</span> 📚</div>
+                    <p>A modern learning platform for the next generation of developers and creators.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Study Tools</h4>
+                    <ul>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="quiz.html">Quizzes</a></li>
+                        <li><a href="leaderboard.html">Rankings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col"></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 StudyHub. All rights reserved.</span>
+                <span>Built with ❤️ for learners</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Notes count + search filter on this page
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNoteCount();
+
+            // Drag & drop for file
+            const area = document.getElementById('fileUploadArea');
+            const fileInput = document.getElementById('noteFile');
+            if (area && fileInput) {
+                area.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    area.style.borderColor = 'var(--primary)';
+                });
+                area.addEventListener('dragleave', () => {
+                    area.style.borderColor = '';
+                });
+                area.addEventListener('drop', e => {
+                    e.preventDefault();
+                    area.style.borderColor = '';
+                    const file = e.dataTransfer.files[0];
+                    if (file) {
+                        // Create FileList proxy
+                        const dt = new DataTransfer();
+                        dt.items.add(file);
+                        fileInput.files = dt.files;
+                        document.getElementById('fileLabel').textContent = `📎 ${file.name}`;
+                    }
+                });
+            }
+
+            // Search notes
+            const searchInput = document.getElementById('notesSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    const q = searchInput.value.toLowerCase().trim();
+                    document.querySelectorAll('.note-item').forEach(item => {
+                        const text = item.textContent.toLowerCase();
+                        item.style.display = !q || text.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+        });
+
+        function updateNoteCount() {
+            const notes = JSON.parse(localStorage.getItem('studyhub_notes') || '[]');
+            const el = document.getElementById('noteCount');
+            if (el) el.textContent = notes.length;
+        }
+
+        // Override deleteNote to also update count
+        const _origDelete = window.deleteNote;
+        window.deleteNote = function (id) {
+            _origDelete(id);
+            updateNoteCount();
+        };
+
+        // Override form save to also update count
+        document.getElementById('noteForm')?.addEventListener('submit', () => {
+            setTimeout(updateNoteCount, 50);
+        });
+
+        function clearAllNotes() {
+            if (confirm('Delete all saved notes? This cannot be undone.')) {
+                localStorage.removeItem('studyhub_notes');
+                const notesList = document.getElementById('notesList');
+                if (notesList) {
+                    notesList.innerHTML = `<div class="empty-state"><div class="empty-icon">📒</div><p>No notes yet. Start taking notes!</p></div>`;
+                }
+                updateNoteCount();
+            }
+        }
+    </script>
+</body>
+
+</html>

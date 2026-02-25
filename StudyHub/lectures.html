@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lectures — StudyHub</title>
+    <meta name="description"
+        content="Watch expert-led video lectures on web development, data science, design, and more on StudyHub." />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .active-lecture {
+            border-color: var(--primary) !important;
+            background: rgba(108, 99, 255, 0.12) !important;
+        }
+
+        .lectures-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .video-meta {
+            margin-top: 1rem;
+        }
+
+        .video-meta-title {
+            font-family: var(--font2);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .video-meta-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .lecture-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .sidebar-heading {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 0 0.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        @media (max-width: 900px) {
+            .lectures-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">📚</div>
+            Study<span>Hub</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="notes.html">Notes</a>
+        </div>
+        <div class="nav-actions">
+            <button id="darkToggle" class="btn-dark-toggle" aria-label="Toggle theme">☀️</button>
+            <a href="quiz.html" class="btn-primary">Take Quiz</a>
+            <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <nav id="mobileNav" class="mobile-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="lectures.html">🎬 Lectures</a>
+        <a href="quiz.html">📝 Quiz</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="notes.html">📒 Notes</a>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <div class="section-tag">🎬 Video Lectures</div>
+            <h1 class="page-hero-title">Expert-Led <span style="color:var(--primary-light)">Lectures</span></h1>
+            <p class="page-hero-desc">Watch curated video lectures from industry professionals and grow your skills.</p>
+        </div>
+
+        <!-- MAIN LECTURE PLAYER -->
+        <section class="section" style="padding-top:3rem;">
+            <div class="container">
+                <div class="lectures-layout">
+
+                    <!-- Player -->
+                    <div>
+                        <div class="video-container">
+                            <iframe id="mainVideoFrame" src="https://www.youtube.com/embed/UB1O30fR-EE"
+                                title="Main Lecture Video"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="video-meta card" style="margin-top:1rem;padding:1.5rem;">
+                            <div class="video-meta-title" id="mainVideoTitle">HTML Full Course — Build a Website
+                                Tutorial</div>
+                            <div class="video-meta-desc" id="mainVideoDesc">freeCodeCamp.org &nbsp;|&nbsp; 4h 03m
+                                &nbsp;|&nbsp; Beginner Friendly</div>
+                            <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+                                <span class="badge badge-primary">Web Dev</span>
+                                <span class="badge badge-gold">Beginner</span>
+                                <a href="notes.html" class="btn btn-ghost"
+                                    style="font-size:.82rem;padding:.4rem .9rem;">📒 Take Notes</a>
+                                <a href="quiz.html" class="btn btn-outline"
+                                    style="font-size:.82rem;padding:.4rem .9rem;">📝 Quiz</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="lecture-sidebar">
+                        <div class="sidebar-heading">Course Playlist</div>
+
+                        <div class="card lecture-card active-lecture" data-video="UB1O30fR-EE">
+                            <div class="lecture-index">1</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">HTML Full Course — Build a Website</div>
+                                <div class="lecture-meta"><span>⏱ 4h 03m</span><span>🌐 Web Dev</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="yfoY53QXEnI">
+                            <div class="lecture-index">2</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">CSS Crash Course for Beginners</div>
+                                <div class="lecture-meta"><span>⏱ 1h 25m</span><span>🎨 CSS</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="PkZNo7MFNFg">
+                            <div class="lecture-index">3</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">JavaScript — Full Course for Beginners</div>
+                                <div class="lecture-meta"><span>⏱ 3h 26m</span><span>⚡ JS</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="W6NZfCO5M6A">
+                            <div class="lecture-index">4</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">JavaScript Tutorial for Beginners — Full</div>
+                                <div class="lecture-meta"><span>⏱ 48m</span><span>⚡ JS</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="QXeEoD0pB3E">
+                            <div class="lecture-index">5</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">Flexbox CSS in 20 Minutes</div>
+                                <div class="lecture-meta"><span>⏱ 20m</span><span>🎨 CSS</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="9zUHg7xjIqQ">
+                            <div class="lecture-index">6</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">CSS Grid Layout Crash Course</div>
+                                <div class="lecture-meta"><span>⏱ 33m</span><span>🎨 CSS Grid</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="rfscVS0vtbw">
+                            <div class="lecture-index">7</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">React JS Crash Course 2024</div>
+                                <div class="lecture-meta"><span>⏱ 1h 48m</span><span>⚛️ React</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                        <div class="card lecture-card" data-video="_uQrJ0TkZlc">
+                            <div class="lecture-index">8</div>
+                            <div class="lecture-info">
+                                <div class="lecture-title">Python Tutorial — Python Full Course</div>
+                                <div class="lecture-meta"><span>⏱ 6h</span><span>🐍 Python</span></div>
+                            </div>
+                            <div class="lecture-play">▶</div>
+                        </div>
+
+                    </div>
+                </div><!-- end lectures-layout -->
+            </div>
+        </section>
+
+        <!-- MORE TOPICS -->
+        <section class="section" style="padding-top:1rem;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">More Topics</div>
+                    <h2 class="section-title">Explore More <span>Subject Areas</span></h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card" style="padding:1.75rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.75rem;">🐍</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Python & Data Science
+                        </h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:1rem;">Learn pandas, NumPy,
+                            matplotlib, and ML workflows from scratch.</p>
+                        <span class="badge badge-secondary">8 Lectures</span>
+                    </div>
+                    <div class="card" style="padding:1.75rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.75rem;">☁️</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Cloud & DevOps</h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:1rem;">AWS, Docker, CI/CD
+                            pipelines, and cloud architecture fundamentals.</p>
+                        <span class="badge badge-primary">6 Lectures</span>
+                    </div>
+                    <div class="card" style="padding:1.75rem;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.75rem;">🛡️</div>
+                        <h3 style="font-weight:700;color:var(--text-light);margin-bottom:.4rem;">Cybersecurity</h3>
+                        <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:1rem;">Ethical hacking, network
+                            security, and security best practices.</p>
+                        <span class="badge badge-accent">5 Lectures</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Study<span>Hub</span> 📚</div>
+                    <p>A modern learning platform for the next generation of developers and creators.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Topics</h4>
+                    <ul>
+                        <li><a href="lectures.html">Web Development</a></li>
+                        <li><a href="lectures.html">Python</a></li>
+                        <li><a href="lectures.html">Data Science</a></li>
+                        <li><a href="lectures.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Learn</h4>
+                    <ul>
+                        <li><a href="quiz.html">Quizzes</a></li>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="leaderboard.html">Rankings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 StudyHub. All rights reserved.</span>
+                <span>Built with ❤️ for learners</span>
+            </div>
+        </footer>
+
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

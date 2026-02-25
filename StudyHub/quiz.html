@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz — StudyHub</title>
+    <meta name="description"
+        content="Test your web development knowledge with timed multiple-choice quizzes on StudyHub." />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">📚</div>
+            Study<span>Hub</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="notes.html">Notes</a>
+        </div>
+        <div class="nav-actions">
+            <button id="darkToggle" class="btn-dark-toggle" aria-label="Toggle theme">☀️</button>
+            <a href="leaderboard.html" class="btn-primary">Leaderboard</a>
+            <button id="hamburger" class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <nav id="mobileNav" class="mobile-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="lectures.html">🎬 Lectures</a>
+        <a href="quiz.html">📝 Quiz</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="notes.html">📒 Notes</a>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <div class="section-tag">📝 Knowledge Test</div>
+            <h1 class="page-hero-title">Interactive <span style="color:var(--primary-light)">Quiz</span></h1>
+            <p class="page-hero-desc">10 questions · 20 seconds each · Test your web development knowledge</p>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <section class="section" style="padding-top:3rem;">
+            <div class="container">
+                <div class="quiz-wrap" id="quizContainer">
+
+                    <!-- Quiz Header -->
+                    <div class="quiz-header">
+                        <div class="quiz-progress-wrap">
+                            <div class="quiz-progress-label" id="quizProgressLabel">Question 1 of 10</div>
+                            <div class="quiz-progress-bar">
+                                <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="quiz-timer" id="quizTimer">⏱ 20s</div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="card quiz-card">
+                        <div class="question-num" id="questionNum">Question 1</div>
+                        <div class="question-text" id="questionText">Loading question…</div>
+                        <div class="options-list" id="optionsList"></div>
+                        <div
+                            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;">
+                            <span style="font-size:.82rem;color:var(--text-muted);">💡 Select an answer to continue
+                                automatically</span>
+                            <a href="leaderboard.html" class="btn btn-ghost"
+                                style="font-size:.82rem;padding:.4rem .9rem;">🏆 Leaderboard</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TIPS -->
+        <section class="section" style="padding-top:0;">
+            <div class="container">
+                <div class="grid-3">
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">⏱</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">Time It Right</div>
+                        <div style="font-size:.82rem;color:var(--text-muted);">You have 20 seconds per question. Think
+                            fast!</div>
+                    </div>
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">💡</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">No Penalties</div>
+                        <div style="font-size:.82rem;color:var(--text-muted);">Wrong answers don't deduct points — just
+                            move on!</div>
+                    </div>
+                    <div class="card" style="padding:1.5rem;text-align:center;" data-animate>
+                        <div style="font-size:2rem;margin-bottom:.5rem;">🏆</div>
+                        <div style="font-weight:700;color:var(--text-light);margin-bottom:.25rem;">Save Your Score</div>
+                        <div style="font-size:.82rem;color:var(--text-muted);">After the quiz, save your score to the
+                            leaderboard!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">Study<span>Hub</span> 📚</div>
+                    <p>A modern learning platform for the next generation of developers and creators.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="leaderboard.html">Rankings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col"></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 StudyHub. All rights reserved.</span>
+                <span>Built with ❤️ for learners</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-label="Quiz Result">
+        <div class="modal">
+            <div class="modal-icon" id="modalIcon">🏆</div>
+            <div class="modal-title">Quiz Complete!</div>
+            <div class="modal-score" id="modalScore">0 / 10</div>
+            <div style="font-size:.9rem;font-weight:700;color:var(--primary-light);margin-bottom:.5rem;" id="modalPct">
+                0% Score</div>
+            <div class="modal-desc" id="modalMsg">Great effort!</div>
+
+            <div style="margin-bottom:1.25rem;">
+                <label
+                    style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:.4rem;text-align:left;">Your
+                    Name (for leaderboard)</label>
+                <input type="text" id="playerName" class="form-input" placeholder="Enter your name…" maxlength="30"
+                    autocomplete="off" />
+            </div>
+
+            <div class="modal-actions">
+                <button id="saveScoreBtn" class="btn btn-glow">💾 Save Score</button>
+                <button id="retryQuizBtn" class="btn btn-outline">🔄 Retry</button>
+                <a href="leaderboard.html" class="btn btn-ghost">🏆 Leaderboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
